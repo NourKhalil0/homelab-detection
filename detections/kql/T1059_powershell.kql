@@ -1,0 +1,9 @@
+// T1059.001 - PowerShell Encoded Command (Microsoft Sentinel / KQL)
+// Detects PowerShell processes spawned with encoded command arguments
+
+SecurityEvent
+| where EventID == 4688
+| where Process =~ "powershell.exe"
+| where CommandLine has_any ("-EncodedCommand", "-enc ", "-EC ")
+| project TimeGenerated, Computer, Account, CommandLine, ParentProcessName
+| order by TimeGenerated desc

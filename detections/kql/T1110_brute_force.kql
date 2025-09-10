@@ -1,0 +1,9 @@
+// T1110 - Brute Force / Password Spraying (Microsoft Sentinel / KQL)
+// Detects high volume of failed logon attempts from single IP
+
+SecurityEvent
+| where EventID == 4625
+| where TimeGenerated > ago(5m)
+| summarize FailedAttempts = count(), Accounts = dcount(TargetAccount) by IpAddress, bin(TimeGenerated, 5m)
+| where FailedAttempts > 10 and Accounts > 3
+| order by FailedAttempts desc

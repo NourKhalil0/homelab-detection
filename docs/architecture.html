@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Homelab Architecture</title></head>
+<body style="background:#f4f6f8;font-family:Arial,sans-serif;padding:20px;">
+<svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" width="900" height="480">
+  <rect width="900" height="480" fill="#f4f6f8"/>
+  <text x="108" y="68" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Detection</text>
+  <text x="108" y="82" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Rules</text>
+  <text x="108" y="148" font-size="12" font-weight="bold" fill="#222" text-anchor="end">SIEM</text>
+  <text x="108" y="162" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Platform</text>
+  <text x="108" y="228" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Attack</text>
+  <text x="108" y="242" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Simulation</text>
+  <text x="108" y="308" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Log</text>
+  <text x="108" y="322" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Collection</text>
+  <text x="108" y="395" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Infrastructure</text>
+  <text x="108" y="455" font-size="12" font-weight="bold" fill="#222" text-anchor="end">Base Tech</text>
+  <line x1="115" y1="50" x2="860" y2="50" stroke="#ccc" stroke-width="1"/>
+  <line x1="115" y1="130" x2="860" y2="130" stroke="#ccc" stroke-width="1"/>
+  <line x1="115" y1="210" x2="860" y2="210" stroke="#ccc" stroke-width="1"/>
+  <line x1="115" y1="290" x2="860" y2="290" stroke="#ccc" stroke-width="1"/>
+  <line x1="115" y1="370" x2="860" y2="370" stroke="#ccc" stroke-width="1"/>
+  <line x1="115" y1="430" x2="860" y2="430" stroke="#ccc" stroke-width="1"/>
+  <line x1="115" y1="475" x2="860" y2="475" stroke="#ccc" stroke-width="1"/>
+  <!-- Row 1 Detection Rules -->
+  <rect x="120" y="57" width="220" height="65" fill="#1a5276" rx="2"/>
+  <text x="230" y="85" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Sigma Rules</text>
+  <text x="230" y="100" font-size="10" fill="#aed6f1" text-anchor="middle">(T1059, T1003, T1110)</text>
+  <rect x="345" y="57" width="195" height="65" fill="#2980b9" rx="2"/>
+  <text x="442" y="85" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Wazuh Custom Rules</text>
+  <text x="442" y="100" font-size="10" fill="#d6eaf8" text-anchor="middle">(XML)</text>
+  <rect x="545" y="57" width="160" height="65" fill="#d98880" rx="2"/>
+  <text x="625" y="85" font-size="11" font-weight="bold" fill="white" text-anchor="middle">KQL Queries</text>
+  <text x="625" y="100" font-size="10" fill="white" text-anchor="middle">(Microsoft Sentinel)</text>
+  <rect x="710" y="57" width="145" height="65" fill="#f1948a" rx="2"/>
+  <text x="782" y="85" font-size="11" font-weight="bold" fill="white" text-anchor="middle">MITRE ATT&amp;CK</text>
+  <text x="782" y="100" font-size="10" fill="white" text-anchor="middle">Mapping</text>
+  <!-- Row 2 SIEM -->
+  <rect x="120" y="137" width="420" height="65" fill="#1a5276" rx="2"/>
+  <text x="330" y="165" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Wazuh SIEM</text>
+  <text x="330" y="180" font-size="10" fill="#aed6f1" text-anchor="middle">(Manager + Dashboard + Indexer)</text>
+  <rect x="545" y="137" width="160" height="65" fill="#85c1e9" rx="2"/>
+  <text x="625" y="165" font-size="11" font-weight="bold" fill="#1a3a4a" text-anchor="middle">MS Sentinel</text>
+  <text x="625" y="180" font-size="10" fill="#1a3a4a" text-anchor="middle">(Free Trial)</text>
+  <rect x="710" y="137" width="145" height="65" fill="#fadbd8" rx="2"/>
+  <text x="782" y="165" font-size="11" font-weight="bold" fill="#7b241c" text-anchor="middle">Security Onion</text>
+  <text x="782" y="180" font-size="10" fill="#7b241c" text-anchor="middle">(Alternative)</text>
+  <!-- Row 3 Attack Simulation -->
+  <rect x="120" y="217" width="260" height="65" fill="#1a5276" rx="2"/>
+  <text x="250" y="245" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Atomic Red Team</text>
+  <text x="250" y="260" font-size="10" fill="#aed6f1" text-anchor="middle">(invoke-atomicredteam)</text>
+  <rect x="385" y="217" width="155" height="65" fill="#85c1e9" rx="2"/>
+  <text x="462" y="245" font-size="11" font-weight="bold" fill="#1a3a4a" text-anchor="middle">Caldera</text>
+  <text x="462" y="260" font-size="10" fill="#1a3a4a" text-anchor="middle">(MITRE C2)</text>
+  <rect x="545" y="217" width="160" height="65" fill="#c0392b" rx="2"/>
+  <text x="625" y="245" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Custom Scripts</text>
+  <text x="625" y="260" font-size="10" fill="#fadbd8" text-anchor="middle">(Password spray, T1110)</text>
+  <!-- Row 4 Log Collection -->
+  <rect x="120" y="297" width="260" height="65" fill="#1a5276" rx="2"/>
+  <text x="250" y="325" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Sysmon</text>
+  <text x="250" y="340" font-size="10" fill="#aed6f1" text-anchor="middle">(Windows)</text>
+  <rect x="385" y="297" width="155" height="65" fill="#2980b9" rx="2"/>
+  <text x="462" y="325" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Auditd</text>
+  <text x="462" y="340" font-size="10" fill="#d6eaf8" text-anchor="middle">(Linux)</text>
+  <rect x="545" y="297" width="160" height="65" fill="#85c1e9" rx="2"/>
+  <text x="625" y="325" font-size="11" font-weight="bold" fill="#1a3a4a" text-anchor="middle">Windows Event Logs</text>
+  <text x="625" y="340" font-size="10" fill="#1a3a4a" text-anchor="middle">(Security, System)</text>
+  <rect x="710" y="297" width="145" height="65" fill="#f1948a" rx="2"/>
+  <text x="782" y="325" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Wazuh Agent</text>
+  <text x="782" y="340" font-size="10" fill="white" text-anchor="middle">(on all VMs)</text>
+  <!-- Row 5 Infrastructure -->
+  <rect x="120" y="377" width="260" height="45" fill="#1a5276" rx="2"/>
+  <text x="250" y="397" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Windows 10 VM</text>
+  <text x="250" y="412" font-size="10" fill="#aed6f1" text-anchor="middle">(victim / target)</text>
+  <rect x="385" y="377" width="320" height="45" fill="#2980b9" rx="2"/>
+  <text x="545" y="397" font-size="11" font-weight="bold" fill="white" text-anchor="middle">Ubuntu 22.04 VM</text>
+  <text x="545" y="412" font-size="10" fill="#d6eaf8" text-anchor="middle">(victim / target)</text>
+  <!-- Row 6 Base Tech -->
+  <rect x="120" y="437" width="735" height="33" fill="#1a5276" rx="2"/>
+  <text x="487" y="458" font-size="11" font-weight="bold" fill="white" text-anchor="middle">VirtualBox · Host OS (Kali Linux) · TCP/IP Networking · SSH</text>
+  <!-- Legend -->
+  <rect x="720" y="222" width="12" height="12" fill="#1a5276" rx="1"/>
+  <text x="737" y="232" font-size="9" fill="#333">Core tool</text>
+  <rect x="720" y="240" width="12" height="12" fill="#2980b9" rx="1"/>
+  <text x="737" y="250" font-size="9" fill="#333">Supporting</text>
+  <rect x="720" y="258" width="12" height="12" fill="#85c1e9" rx="1"/>
+  <text x="737" y="268" font-size="9" fill="#333">Alternative</text>
+  <rect x="720" y="276" width="12" height="12" fill="#c0392b" rx="1"/>
+  <text x="737" y="286" font-size="9" fill="#333">Custom built</text>
+  <rect x="720" y="294" width="12" height="12" fill="#f1948a" rx="1"/>
+  <text x="737" y="304" font-size="9" fill="#333">Optional</text>
+</svg>
+</body>
+</html>

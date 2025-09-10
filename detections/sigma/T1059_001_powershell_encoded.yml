@@ -1,0 +1,25 @@
+title: PowerShell Encoded Command Execution
+id: 25455e62-3138-44e0-b7f6-004481689f14
+status: test
+description: Detects PowerShell execution with encoded command arguments - common evasion technique
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: NourKhalil0
+date: 2025/09/10
+tags:
+    - attack.execution
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\powershell.exe'
+        CommandLine|contains:
+            - '-EncodedCommand'
+            - '-enc '
+            - '-EC '
+    condition: selection
+falsepositives:
+    - Legitimate admin scripts using encoded commands
+level: medium

@@ -1,0 +1,30 @@
+title: LSASS Memory Access - Credential Dumping
+id: 82e54126-35aa-4cbf-bd96-db6e075c758a
+status: test
+description: Detects process access to LSASS memory, often used for credential dumping
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: NourKhalil0
+date: 2025/09/11
+tags:
+    - attack.credential_access
+    - attack.t1003.001
+logsource:
+    product: windows
+    category: process_access
+detection:
+    selection:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess|contains:
+            - '0x1010'
+            - '0x1410'
+            - '0x147a'
+            - '0x1fffff'
+    filter:
+        SourceImage|contains:
+            - '\MsMpEng.exe'
+            - '\System32\svchost.exe'
+    condition: selection and not filter
+falsepositives:
+    - Security software, AV products
+level: high

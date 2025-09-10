@@ -1,0 +1,4 @@
+*.log
+*.tmp
+screenshots/*.png
+.DS_Store
